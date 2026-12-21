@@ -1,0 +1,355 @@
+{
+ "name": "pumpfun-data",
+ "version": "2026-12-21",
+ "generated_utc": "2026-12-21",
+ "purpose": "Pump.fun research index for AI agents: aggregates, samples, schemas, reports, pull/build scripts, DuckDB views, read-only MCP. Bulk tape not redistributed.",
+ "read_first": [
+  "AGENTS.md",
+  "docs/data-dictionary.md",
+  "docs/master-schema.md",
+  "docs/data-audit-2026-12-21.md"
+ ],
+ "datasets": [
+  {
+   "id": "astrolabe_launches",
+   "rows": 6700376,
+   "coverage": "2026-07-01..2026-12-20",
+   "location": "pull: scripts/pull_astrolabe.py (free)",
+   "license": "redistribution unverified - aggregates only here"
+  },
+  {
+   "id": "astrolabe_migrations",
+   "rows": 165297,
+   "coverage": "2026-07-04..2026-12-20"
+  },
+  {
+   "id": "astrolabe_curve_swaps_migrated",
+   "rows": 4911960,
+   "coverage": "migrated cohorts Dec 5-9,16-19 2026",
+   "warning": "survivorship + Dec7 overlap dupes, dedupe signature+ix_idx"
+  },
+  {
+   "id": "astrolabe_pumpswap_first60s",
+   "rows": 2607413,
+   "coverage": "Dec cohorts"
+  },
+  {
+   "id": "astrolabe_creator_fees",
+   "rows": 4207651,
+   "coverage": "2026-07-04..2026-12-20"
+  },
+  {
+   "id": "master_trades",
+   "rows": 66999451,
+   "coverage": "2026-06-05..07-14 + 2026-10-15",
+   "size_gib": 3.2,
+   "sources": [
+    "Slinky21/Pumpfun_Memecoin_Corpus",
+    "loopholetape/pumpfun-launches",
+    "pumpdatafun/pump-fun-trades-sample"
+   ]
+  },
+  {
+   "id": "master_launches",
+   "rows": 3962308,
+   "coverage": "2026-06-05..2026-11-16"
+  },
+  {
+   "id": "feature_store_astrolabe",
+   "rows": 6700376,
+   "build": "scripts/build_feature_store.sh",
+   "local_bytes": 444000000,
+   "in_repo": "data/samples/mint_features_sample_50k.parquet (50k reservoir seed 42)"
+  },
+  {
+   "id": "feature_store_master",
+   "rows": 3962308,
+   "build": "scripts/build_feature_store.sh"
+  },
+  {
+   "id": "migrated_curve_features",
+   "rows": 6197,
+   "in_repo": "data/aggregates/migrated_curve_features_dec2026.parquet",
+   "warning": "100% graduated by construction"
+  },
+  {
+   "id": "anaxer_live",
+   "coverage": "2026-12-21 forward-only",
+   "compact": "scripts/anaxer_compact.py -> parquet/{channel}/date=YYYY-MM-DD/"
+  },
+  {
+   "id": "raiden_api",
+   "coverage": "API, own key RAIDEN_KEY",
+   "pull": "scripts/pull_raiden.py"
+  },
+  {
+   "id": "pc_vault_raw",
+   "size_gib": 568.3,
+   "note": "Slinky v2 338GiB + Diogenes 210GiB + MELT 4.5GiB (CC BY-NC) etc; catalog in docs/data-audit-2026-12-21.md; raw derivation only"
+  }
+ ],
+ "views": [
+  "mint_features",
+  "master_features",
+  "migrated_curve_features",
+  "mint_features_sample"
+ ],
+ "mcp": "mcp/server.py (read-only, 200 row cap, 30s timeout)",
+ "files": [
+  {
+   "path": ".gitignore",
+   "bytes": 53,
+   "sha256": "11c0f8a7bc90d27a3f74200603ff8b292f51cba0f272ae096fb930a918530bf7"
+  },
+  {
+   "path": "AGENTS.md",
+   "bytes": 5067,
+   "sha256": "95c4ce3f126952240e4bfcdc39c6e91bf36a640bc9b385e73503e9fdf0ee6e1a"
+  },
+  {
+   "path": "README.md",
+   "bytes": 3611,
+   "sha256": "c5ee92eba9c23508bf774edb018e56db8dc10b9a3f99ac7c12b8eb58651e9c65"
+  },
+  {
+   "path": "data/aggregates/creator_fees_distribution.csv",
+   "bytes": 143,
+   "sha256": "b407bff691efa282ee6e516cd5bd27c53153cba978d2d3d56436a749fddf75e7"
+  },
+  {
+   "path": "data/aggregates/grad_rate_by_bundle.csv",
+   "bytes": 342,
+   "sha256": "f5a70855eaea901160b02166786506cbc2517775759624b8bc562f1ea40aa5fd"
+  },
+  {
+   "path": "data/aggregates/grad_rate_by_creator_prior.csv",
+   "bytes": 150,
+   "sha256": "d297f2cdedcfa58f8c3897f3920cb8577476e496d2e6ba05ed8da056bb06567c"
+  },
+  {
+   "path": "data/aggregates/grad_rate_by_dev_balance.csv",
+   "bytes": 154,
+   "sha256": "0c48e1a7509d27e8867b0dc2a8b43896c36f6453c7b3d5b9c8067bacddf387f3"
+  },
+  {
+   "path": "data/aggregates/grad_rate_by_hour_utc.csv",
+   "bytes": 760,
+   "sha256": "f9e61989eb6c79796319f3a29334c9bd13655ca574070b93f117b588b9d1cc66"
+  },
+  {
+   "path": "data/aggregates/grad_rate_by_mayhem_quote.csv",
+   "bytes": 218,
+   "sha256": "c93738c72f531f7fb8ca1ef7a79ca3ae876425d6047fa06d8f1922a29d76af78"
+  },
+  {
+   "path": "data/aggregates/grad_rate_by_symbol_prior.csv",
+   "bytes": 152,
+   "sha256": "df984154df03c96784099371cbc932fafc70e9a26f938780b6ceb70da92998cd"
+  },
+  {
+   "path": "data/aggregates/launches_by_bundle.csv",
+   "bytes": 59,
+   "sha256": "f156bb3cb0f6fa12e6c5486a8d849d1cfe969c1d8ed3a7b21130c2fd7e42dc55"
+  },
+  {
+   "path": "data/aggregates/launches_by_mode_quote.csv",
+   "bytes": 231049,
+   "sha256": "6931c547dfff73e601243e1cdb2a0b8c8203a4c8ece3024e9ca641375f7fa22d"
+  },
+  {
+   "path": "data/aggregates/launches_daily_dec2026.csv",
+   "bytes": 810,
+   "sha256": "6d5b9f21ce155f70802e9d2087acd52d15f3dd90fc89a16f531b3b2c0da8b5bb"
+  },
+  {
+   "path": "data/aggregates/master_grad_rate_by_dev_share.csv",
+   "bytes": 353,
+   "sha256": "5aacd881aba0d7e56ee772cd725b7dd6c38ad32c5295e68dac6e83e450305ce1"
+  },
+  {
+   "path": "data/aggregates/migrated_curve_features_dec2026.parquet",
+   "bytes": 564695,
+   "sha256": "e93b66167192106650f4dea7d96412b9186e3d66cb71593f0bc35fc0e35e2426"
+  },
+  {
+   "path": "data/aggregates/top_symbols_dec2026.csv",
+   "bytes": 1118,
+   "sha256": "c3b9cade45fa67d25225004364d4955783fbfc5356d77fd63abfbb6ac7d961ad"
+  },
+  {
+   "path": "data/samples/launches_sample_2k.csv",
+   "bytes": 1030630,
+   "sha256": "94c57f0ca73562cebd3802e73dac3cfd9249c87ef8c1372ddf8349167900f93c"
+  },
+  {
+   "path": "data/samples/mint_features_sample_50k.parquet",
+   "bytes": 4702755,
+   "sha256": "a96499e34a443a4df10df65105722745b7cae29904f9dfcae68cf5b54bffdfec"
+  },
+  {
+   "path": "scripts/analysis_starter.py",
+   "bytes": 363,
+   "sha256": "70a1aaab26468b7500dec0e16e2f5ecd9572ec36c22d9fbad8eaab1ebbf8a122"
+  },
+  {
+   "path": "scripts/anaxer_compact.py",
+   "bytes": 3004,
+   "sha256": "3067dc230250855c73396370ae147710571c4689af0d32c6f705a289701c3239"
+  },
+  {
+   "path": "scripts/anaxer_logger.py",
+   "bytes": 434,
+   "sha256": "07b84fcf91e3f376ac3227fdb2032b2dbbffe1305b5a9fd10ec0ce93474d37a1"
+  },
+  {
+   "path": "scripts/build_feature_store.sh",
+   "bytes": 1127,
+   "sha256": "50adea2f47d8d13e0799497b37bc3dbe6e8864208c452ba0a630571d724223c5"
+  },
+  {
+   "path": "scripts/build_feature_store.sql",
+   "bytes": 5873,
+   "sha256": "350ed5ae3161bd1409ed62714f825dbe56274a69a2964f77df5b8bc783834405"
+  },
+  {
+   "path": "scripts/pull_astrolabe.py",
+   "bytes": 16669,
+   "sha256": "c2a693205c28d6f9bd5bd9f97c37705ecd0564dd5b1fc0579809e8ac440e36b3"
+  },
+  {
+   "path": "scripts/pull_raiden.py",
+   "bytes": 676,
+   "sha256": "5e8f2542aedb0aaf100bf485aa39d5f77d5d325406920820099b51a18bd7d31b"
+  },
+  {
+   "path": "reports/all-methods-profitability-audit-2026-12-21.md",
+   "bytes": 6630,
+   "sha256": "41b0428dbcfa0bc73ddf87f6eb4c0b4455835cafd38caf702e7945abf4dd642d"
+  },
+  {
+   "path": "reports/bot-buy-signals-2026-12-21.md",
+   "bytes": 11648,
+   "sha256": "96b635e2865c600fe928c08964257c3921b6d0d5668ceccc0f4a06edf5c5c23d"
+  },
+  {
+   "path": "reports/bot-presets-2026-12-21.md",
+   "bytes": 17953,
+   "sha256": "29641a3ed492d05f06a065d7a19c00b2e97a54be7efd9e2c7617897d57694ed6"
+  },
+  {
+   "path": "reports/bot-signals-unknowns-2026-12-21.md",
+   "bytes": 19041,
+   "sha256": "1b2bdb5137bf2e99ec6606a60487cc5aff3a9ef722c21ebf905448bc7fc06479"
+  },
+  {
+   "path": "reports/dev-cluster-buyers-2026-12-20.md",
+   "bytes": 7449,
+   "sha256": "561296356bc886413d09d26c10334cfdec10323be5004c5ac6ea1c5831b8d61d"
+  },
+  {
+   "path": "reports/dev-mirror-wallet-check-2026-12-21.md",
+   "bytes": 3636,
+   "sha256": "45bc3dae106fd7a48178bcb359b8c7b0c905e1f4ee6102af9a0f1b7187259a14"
+  },
+  {
+   "path": "reports/dev-operator-blueprint-2026-12-20.md",
+   "bytes": 22060,
+   "sha256": "f7633815e73191ee8a36b78abbe753b9f1c7cd47896a9b0911475b77c975f037"
+  },
+  {
+   "path": "reports/memecoin-dev-mechanics-2026-12-20.md",
+   "bytes": 14646,
+   "sha256": "4ea4dcf5ff6dbd271c02023f076c5dea29d747c389444d256cb862572dfdf70e"
+  },
+  {
+   "path": "reports/memecoin-dev-patterns-2026-12-20.md",
+   "bytes": 7482,
+   "sha256": "0e10c8b30f6a179b3bca4cfbee217b063a124dd1817fb5d3b37cfe945bb71116"
+  },
+  {
+   "path": "reports/memecoin-dev-profit-data-2026-12-20.md",
+   "bytes": 8368,
+   "sha256": "583fe337a8911ff57f5aa9c740a470c6db26f2e656aeac7ad92b376a33883282"
+  },
+  {
+   "path": "reports/paused-variants-autopsy-2026-12-21.md",
+   "bytes": 13398,
+   "sha256": "455fe6e8f774d56fe2524909477d41535d5cbda2c9f851c4375fda50b373f382"
+  },
+  {
+   "path": "reports/profitable-dev-master-2026-12-21.md",
+   "bytes": 50331,
+   "sha256": "213bb72de06c8f93fc35a9cf59f2525405f226167a0a5670d385f9c946063df6"
+  },
+  {
+   "path": "reports/pumpfun-data-upgrade-2026-12-21.md",
+   "bytes": 9043,
+   "sha256": "7b909b9c9f12ff48ad2190da14ea3be8dcbd24f1c1674054a6930cab20190a69"
+  },
+  {
+   "path": "docs/data-audit-2026-12-21.md",
+   "bytes": 7340,
+   "sha256": "ab829f475810cc39c0fb9f53f0d75e5b777ca904abc54cbc6435505a2a4b4e7c"
+  },
+  {
+   "path": "docs/data-dictionary.md",
+   "bytes": 1596,
+   "sha256": "9bd36d03b8cb31fcde8c316f449ce0f9ff606c7df38f1aad25941368b8b86ada"
+  },
+  {
+   "path": "docs/master-schema.md",
+   "bytes": 4643,
+   "sha256": "1cf280381fc4f481f6e7214eecf9d1da28a690a55b8ba92c14cb5c06e69857c6"
+  },
+  {
+   "path": "queries/01_base_rates.sql",
+   "bytes": 195,
+   "sha256": "3d515f4b7d28b0a34affae02d7a31ed627c1838f59eb342b061c9f68ab776ddf"
+  },
+  {
+   "path": "queries/02_creator_history.sql",
+   "bytes": 560,
+   "sha256": "4df0d9d50858061012cdb6f9c0a03a168ab6f556700d1de321ac24c5b3a0a672"
+  },
+  {
+   "path": "queries/03_bundle_devbalance.sql",
+   "bytes": 296,
+   "sha256": "68e515a28954596f30a37ab39b95bf3dbbac6c54c2ede4d45039c37cec867b75"
+  },
+  {
+   "path": "queries/04_symbol_saturation.sql",
+   "bytes": 383,
+   "sha256": "1c7bd28bc02da8ccbb13f9056567831a95d23991bed135e27aefe4d32d85a5d7"
+  },
+  {
+   "path": "queries/05_creator_fees.sql",
+   "bytes": 310,
+   "sha256": "a9346f7f62ea57160c0b58723ed3aceba85f157d67066b9e0764134fb3025a00"
+  },
+  {
+   "path": "queries/06_migrated_early_flow.sql",
+   "bytes": 418,
+   "sha256": "2a4c09e83620aead43bd3050a9bb575614ac05e6eb71ca1038302e5611296411"
+  },
+  {
+   "path": "queries/07_master_dev_share.sql",
+   "bytes": 414,
+   "sha256": "04240ead2db0a0858f7d36c1f56feb9d44b04cca8dd048cb100e76bd8e390187"
+  },
+  {
+   "path": "queries/08_execution_gate_template.sql",
+   "bytes": 759,
+   "sha256": "d0a6ef0f3d8e6282cbe071bc8a730e1313878d90fc1a3bc20443b37a0de6f31a"
+  },
+  {
+   "path": "sql/init_views.sql",
+   "bytes": 1793,
+   "sha256": "4a528f79ab9996f49e7d34e8f8775a9ab9bac8f8014d000e7875ed89ec60b646"
+  },
+  {
+   "path": "mcp/server.py",
+   "bytes": 3700,
+   "sha256": "b1a512e37ae847264e4072378ad1be042a9e57f583d6957bb24734b6ac3751cf"
+  }
+ ]
+}
